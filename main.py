@@ -110,7 +110,7 @@ def download_audio(url, output_dir='downloads'):
         os.makedirs(output_dir)
 
     ydl_opts = {
-        'format': 'bestaudio[acodec=opus]/bestaudio',
+        'format': 'bestaudio[ext=m4a]/bestaudio',
         'writethumbnail': True,
         'js_runtimes': {
             'node': {}
@@ -122,7 +122,7 @@ def download_audio(url, output_dir='downloads'):
         'postprocessors': [
             {
                 'key': 'FFmpegExtractAudio',
-                'preferredcodec': 'opus', 
+                'preferredcodec': 'm4a', 
             },
             {
                 'key': 'FFmpegThumbnailsConvertor',
