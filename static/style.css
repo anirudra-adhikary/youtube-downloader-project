@@ -45,17 +45,68 @@ form {
     gap: 12px;
 }
 
+/* Input wrapper */
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* URL input field */
 input[type="text"] {
     width: 100%;
-    padding: 12px;
+    padding: 12px 42px 12px 12px;
 
     border: 1px solid #ccc;
     border-radius: 6px;
 
-    font-size: 16px; /* Prevents zoom on iOS */
+    font-size: 16px;
 }
 
-button {
+input[type="text"]:focus {
+    outline: none;
+    border-color: #28a745;
+}
+
+/* Clear button */
+.clear-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    background: transparent;
+    color: #888;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.clear-btn:hover {
+    background-color: #eee;
+    color: #333;
+}
+
+/* Hide clear button when input is empty */
+input:placeholder-shown + .clear-btn {
+    display: none;
+}
+
+/* Download button */
+.download-btn {
     width: 100%;
     padding: 12px;
 
@@ -71,7 +122,7 @@ button {
     transition: background-color 0.2s ease;
 }
 
-button:hover {
+.download-btn:hover {
     background-color: #218838;
 }
 
@@ -83,41 +134,18 @@ button:hover {
 
     h2 {
         font-size: 1.5rem;
-    }body { 
-    font-family: Arial, sans-serif; 
-    padding: 50px; 
-    text-align: center; 
-}
-.container { 
-    max-width: 500px; 
-    margin: auto; 
-    padding: 20px; 
-    border: 1px solid #ccc; 
-    border-radius: 10px; 
-}
-input[type="text"] { 
-    width: 80%; 
-    padding: 10px; 
-    margin-bottom: 15px; 
-}
-button { 
-    padding: 10px 20px; 
-    background-color: #28a745; 
-    color: white; 
-    border: none; 
-    border-radius: 5px; 
-    cursor: pointer; 
-}
-button:hover { 
-    background-color: #218838; 
-}
+    }
 
     h3 {
         font-size: 1rem;
     }
 
-    input[type="text"],
-    button {
+    input[type="text"] {
+        font-size: 16px;
+        padding: 11px 42px 11px 11px;
+    }
+
+    .download-btn {
         font-size: 15px;
         padding: 11px;
     }

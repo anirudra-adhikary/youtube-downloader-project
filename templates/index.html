@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Savit</title>
 
-    <!-- Mobile Responsive -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="/static/style.css" rel="stylesheet">
@@ -14,14 +14,38 @@
         <h3>Download high quality audio</h3>
 
         <form action="/download" method="post">
-            <input
-                type="text"
-                name="url"
-                placeholder="Place YouTube URL here"
-                required
-            >
-            <button type="submit">Download</button>
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="urlInput"
+                    name="url"
+                    placeholder="Place YouTube URL here"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="clear-btn"
+                    onclick="clearInput()"
+                    aria-label="Clear input"
+                    title="Clear input"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <button type="submit" class="download-btn">
+                Download
+            </button>
         </form>
     </div>
+
+    <script>
+        function clearInput() {
+            const input = document.getElementById("urlInput");
+            input.value = "";
+            input.focus();
+        }
+    </script>
 </body>
 </html>
